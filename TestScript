@@ -1,0 +1,50 @@
+public class tichitest {
+public static void main(String[] args) throws InterruptedException, IOException {
+	
+	WebDriver driver = new ChromeDriver();
+
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+
+	driver.manage().window().maximize();
+
+	driver.get("https://tichi-app-webapp-stage.web.app/");
+	
+	WebElement signin = driver.findElement(By.xpath("//button[text()='Sign In']"));
+	signin.click();
+	
+	WebElement mailtxtbox = driver.findElement(By.xpath("//input[@id='email']"));
+	mailtxtbox.sendKeys("sabaridesigner76@gmail.com");
+	
+	WebElement continueButton = driver.findElement(By.xpath("//button[text()='Continue']"));
+	continueButton.click();
+	
+	WebElement firstname = driver.findElement(By.id("firstName"));
+	firstname.sendKeys("Sabari");
+	
+	WebElement lastname = driver.findElement(By.id("lastName"));
+	lastname.sendKeys("S");
+	
+	WebElement mobileNum = driver.findElement(By.id("phoneNumber"));
+	mobileNum.sendKeys("9566330761");
+	
+	WebElement passwordtxt = driver.findElement(By.id("password"));
+	passwordtxt.sendKeys("Sabari@0810");
+	
+	WebElement confirmPassword = driver.findElement(By.id("confirmPassword"));
+	confirmPassword.sendKeys("Sabari@0810");
+	
+	WebElement clickButton = driver.findElement(By.id("remember"));
+	clickButton.click();
+	
+	WebElement signup = driver.findElement(By.xpath("//button[text()='Sign Up']"));
+	signup.click();
+	
+	
+
+	Thread.sleep(10000);
+
+	
+
+	
+}
+}
